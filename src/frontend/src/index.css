@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0.965 0.008 245;
+    --foreground: 0.2 0.025 248;
+    --card: 1 0 0;
+    --card-foreground: 0.2 0.025 248;
+    --popover: 1 0 0;
+    --popover-foreground: 0.2 0.025 248;
+    --primary: 0.6 0.18 250;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.94 0.015 248;
+    --secondary-foreground: 0.35 0.05 248;
+    --muted: 0.94 0.012 248;
+    --muted-foreground: 0.52 0.04 250;
+    --accent: 0.94 0.015 248;
+    --accent-foreground: 0.35 0.05 248;
+    --destructive: 0.63 0.21 25;
+    --destructive-foreground: 1 0 0;
+    --border: 0.9 0.015 248;
+    --input: 0.9 0.015 248;
+    --ring: 0.6 0.18 250;
+    --radius: 0.75rem;
+    --success: 0.7 0.18 163;
+    --warning: 0.79 0.17 78;
+    --chart-1: 0.6 0.18 250;
+    --chart-2: 0.7 0.18 163;
+    --chart-3: 0.79 0.17 78;
+    --chart-4: 0.63 0.21 25;
+    --chart-5: 0.65 0.15 290;
+    --sidebar: 0.27 0.03 243;
+    --sidebar-foreground: 0.94 0.015 248;
+    --sidebar-primary: 0.6 0.18 250;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.33 0.04 243;
+    --sidebar-accent-foreground: 0.94 0.015 248;
+    --sidebar-border: 0.33 0.04 243;
+    --sidebar-ring: 0.6 0.18 250;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .risk-high {
+    @apply text-red-600 bg-red-50 border-red-200;
+  }
+  .risk-medium {
+    @apply text-amber-600 bg-amber-50 border-amber-200;
+  }
+  .risk-low {
+    @apply text-emerald-600 bg-emerald-50 border-emerald-200;
+  }
+  .pulse-ring-high {
+    animation: pulse-ring-high 1.5s cubic-bezier(0.455, 0.03, 0.515, 0.955)
+      infinite;
+  }
+  @keyframes pulse-ring-high {
+    0% {
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+  }
+  .fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5;
+  }
+}
